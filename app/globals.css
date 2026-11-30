@@ -329,6 +329,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .row .thumb .client { font-family: var(--f-display); font-size: 44px; line-height: 0.9; letter-spacing: 0.5px; }
 .row:hover h3 { color: var(--mint); }
 .row:hover .thumb { transform: scale(1.03) rotate(-1deg); }
+.row.locked { cursor: default; }
+.row.locked:hover h3 { color: inherit; }
+.row.locked:hover .thumb { transform: none; }
 @media (max-width: 860px) {
   .row { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .row .num { display: none; }

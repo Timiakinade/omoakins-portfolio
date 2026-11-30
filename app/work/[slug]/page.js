@@ -15,7 +15,10 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const f = await getCaseStudy(slug);
-  return f ? { title: `${f.study.client}: ${f.study.title}`, description: f.study.summary } : {};
+  if (!f) return {};
+  const meta = { title: `${f.study.client}: ${f.study.title}`, description: f.study.summary };
+  // Reachable by direct link for review, but kept out of search while in progress.
+  return f.study.inProgress ? { ...meta, robots: { index: false, follow: false } } : meta;
 }
 
 // Theme JSON becomes CSS variables on the wrapper: same shell, unique interior (Tsolaye).
@@ -53,7 +56,7 @@ export default async function CaseStudy({ params }) {
         <header className="cs-hero">
           <div className="cs-orb" aria-hidden="true" />
           <div className="container">
-            <span className="eyebrow">{study.badge && <span className="badge">{study.badge}</span>}{[study.kind, study.client, study.year].filter(Boolean).join(" · ")}</span>
+            <span className="eyebrow">{(study.inProgress || study.badge) && <span className="badge">{study.inProgress ? "In progress" : study.badge}</span>}{[study.kind, study.client, study.year].filter(Boolean).join(" · ")}</span>
             <h1 className="cs-title">{study.title}</h1>
             {study.summary && <p className="cs-desc">{study.summary}</p>}
             {study.meta?.length > 0 && (
