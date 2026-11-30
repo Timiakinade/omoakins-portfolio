@@ -549,11 +549,15 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* ---------- Home top: hero, intro, services ---------- */
 .hx-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .hx-hero { position: relative; height: 100svh; min-height: 620px; overflow: hidden; isolation: isolate; background: var(--bg); color: #fff; }
-.hx-photo-wrap { position: absolute; inset: 0; z-index: 1; will-change: transform; }
-.hx-photo { position: absolute; left: 50%; bottom: 0; height: 100%; width: auto; max-width: none; transform: translateX(-50%); z-index: 1; transform-origin: 50% 80%; animation: hx-fade 1.4s var(--ease) both; }
-.hx-photo.is-dark { display: none; }
-[data-theme="dark"] .hx-photo.is-dark { display: block; }
-[data-theme="dark"] .hx-photo.is-light { display: none; }
+.hx-photo-wrap { position: absolute; inset: 0; z-index: 1; will-change: transform; transform-origin: 50% 80%; animation: hx-fade 1.4s var(--ease) both; }
+/* The frame matches the photo's shape; its soft sides blend into the page during the fade. */
+.hx-frame { position: absolute; left: 50%; bottom: 0; height: 100%; aspect-ratio: 1400 / 1867; transform: translateX(-50%); -webkit-mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent); mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent); }
+.hx-photo { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; z-index: 1; }
+/* Both portraits stay stacked; only the dark one fades, in step with the page colours. */
+.hx-photo.is-dark { z-index: 2; opacity: 0; transition: opacity 0.6s ease-in-out; }
+[data-theme="dark"] .hx-photo.is-dark { opacity: 1; }
+/* Hide the light one once covered, so its white edge never shows through. */
+[data-theme="dark"] .hx-photo.is-light { visibility: hidden; transition: visibility 0s linear 0.6s !important; }
 @keyframes hx-fade { from { opacity: 0; scale: 1.18; } to { opacity: 1; scale: 1; } }
 .hx-ticker { position: absolute; left: 0; right: 0; top: 37%; z-index: 3; mix-blend-mode: difference; pointer-events: none; overflow: visible; }
 .hx-track { display: flex; width: max-content; white-space: nowrap; will-change: transform; font-family: var(--f-body); font-weight: 500; font-size: clamp(140px, 19.4vw, 340px); line-height: 0.82; letter-spacing: -0.04em; color: #fff; }
@@ -607,7 +611,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .hx-role { right: 16px; bottom: 32px; }
   .hx-label { padding-left: 16px; }
 }
-@media (prefers-reduced-motion: reduce) { .hx-photo, .hx-num { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .hx-photo-wrap, .hx-num { animation: none; } }
 
 @media (max-width: 480px) { .filters { gap: 6px; } .filter { padding: 0 14px; } }
 

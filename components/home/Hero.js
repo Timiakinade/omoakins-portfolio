@@ -47,8 +47,10 @@ export default function Hero({ name, portrait, portraitDark, roles = [], socials
     <section className="hx-hero" ref={root} aria-label="Introduction">
       <h1 className="hx-sr">{name}, {roles.join(" and ").toLowerCase()}</h1>
       <div className="hx-photo-wrap" ref={photo}>
-        {portrait && <img className={`hx-photo ${portraitDark ? "is-light" : ""}`} src={portrait} alt={`Portrait of ${name}`} fetchPriority="high" />}
-        {portraitDark && <img className="hx-photo is-dark" src={portraitDark} alt="" aria-hidden="true" fetchPriority="high" />}
+        <div className="hx-frame">
+          {portrait && <img className={`hx-photo ${portraitDark ? "is-light" : ""}`} src={portrait} alt={`Portrait of ${name}`} fetchPriority="high" />}
+          {portraitDark && <img className="hx-photo is-dark" src={portraitDark} alt="" aria-hidden="true" fetchPriority="high" />}
+        </div>
       </div>
 
       <div className="hx-ticker" aria-hidden="true">
