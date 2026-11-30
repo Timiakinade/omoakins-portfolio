@@ -37,7 +37,7 @@ export default async function CaseStudy({ params }) {
 
   return (
     <>
-      <ProjectLightbox enabled={study.category !== "product"}>
+      <ProjectLightbox enabled={study.category !== "product" || Boolean(study.zoom)}>
       <article className="cs">
         {/* Full width cover first, then the title block */}
         {(study.cover?.src || study.cover?.phones?.length) && <div className="cs-cover">

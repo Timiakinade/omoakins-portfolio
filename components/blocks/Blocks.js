@@ -12,7 +12,7 @@ function Figure({ item }) {
   const tall = item.src && (item.expand || (item.ratio && item.ratio < 0.75));
   return (
     <figure className="b-figure">
-      {tall ? <ExpandImage src={item.src} alt={item.alt} /> : <Media src={item.src} alt={item.alt} ratio={item.ratio} label={item.caption} />}
+      {tall ? <ExpandImage src={item.src} alt={item.alt} /> : <Media src={item.src} alt={item.alt} ratio={item.ratio} label={item.caption} className={item.screen ? "screen" : ""} />}
       {item.caption && item.src && <figcaption>{item.caption}</figcaption>}
     </figure>
   );
