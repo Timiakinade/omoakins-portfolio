@@ -8,13 +8,12 @@ export default function WorkCard({ study, index }) {
   // In progress work is listed but does not open from the index.
   const locked = Boolean(study.inProgress);
   const Row = locked ? "div" : Link;
-  const badge = locked ? "In progress" : study.badge;
   return (
     <Row {...(locked ? {} : { href: `/work/${study.slug}` })} className={locked ? "row locked reveal" : "row reveal"}>
       <span className="num">{String(index + 1).padStart(2, "0")}</span>
       <div className="main">
         <div className="meta">
-          {badge && <span className="badge">{badge}</span>}
+          {!locked && study.badge && <span className="badge">{study.badge}</span>}
           <span>{[study.kind, study.client, study.year].filter(Boolean).join(" · ")}</span>
         </div>
         <h3>{study.title}</h3>
@@ -30,6 +29,7 @@ export default function WorkCard({ study, index }) {
             </div>
           )}
         </Media>
+        {locked && <span className="lock-label">In progress</span>}
       </div>
     </Row>
   );

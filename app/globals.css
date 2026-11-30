@@ -330,8 +330,14 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .row:hover h3 { color: var(--mint); }
 .row:hover .thumb { transform: scale(1.03) rotate(-1deg); }
 .row.locked { cursor: default; }
-.row.locked:hover h3 { color: inherit; }
+.row.locked:hover h3 { color: var(--muted); }
 .row.locked:hover .thumb { transform: none; }
+/* Greyed out so it reads as not active; the label sits on the image. */
+.row.locked .media { filter: grayscale(1); opacity: 0.4; }
+.row.locked h3 { color: var(--muted); }
+.row.locked .meta, .row.locked p, .row.locked .tag { color: var(--faint); }
+.row.locked .thumb { background: var(--inset); }
+.lock-label { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); white-space: nowrap; font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.3px; text-transform: uppercase; padding: 8px 12px; border-radius: 999px; background: var(--ink); color: var(--bg); }
 @media (max-width: 860px) {
   .row { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .row .num { display: none; }
